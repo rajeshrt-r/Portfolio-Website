@@ -17,7 +17,6 @@
         const mobileNav = document.getElementById('mobile-nav');
         const themeToggleBtn = document.getElementById('theme-toggle-btn');
         const themeIcon = document.getElementById('theme-icon');
-        const scrollTopBtn = document.getElementById('scroll-top-btn');
         const toastEl = document.getElementById('toast-notify');
         const toastMsg = document.getElementById('toast-msg');
 
@@ -92,13 +91,6 @@
                     themeIcon.classList.add('fa-moon');
                     localStorage.setItem('portfolio-theme', 'dark');
                 }
-            });
-        }
-
-        // 3. Scroll to Top
-        if (scrollTopBtn) {
-            scrollTopBtn.addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
         }
 
