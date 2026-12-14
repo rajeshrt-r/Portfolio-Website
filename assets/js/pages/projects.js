@@ -478,3 +478,149 @@
     }
 
     // 9. Scroll to top button
+
+    // 10. Scoped telemetry wave background animation for the WHAT'S NEXT? section only.
+    const whatsNextSection = document.getElementById('whats-next');
+    const whatsNextCanvas = whatsNextSection?.querySelector('.whats-next-wave');
+    const whatsNextCtx = whatsNextCanvas?.getContext('2d');
+
+    if (whatsNextSection && whatsNextCanvas && whatsNextCtx) {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let waveWidth = 0;
+      let waveHeight = 0;
+      let waveDpr = 1;
+      let waveFrame = null;
+      let lastWaveTick = 0;
+      let waveElapsed = 0;
+      let waveVisible = false;
+      let waveDisposed = false;
+
+      const waveCurves = [
+        { amplitude: 14, frequency: 0.0055, speed: 0.72, yRatio: 0.56, alpha: 0.16, lineWidth: 1.4, phase: 0 },
+        { amplitude: 19, frequency: 0.004, speed: -0.52, yRatio: 0.52, alpha: 0.11, lineWidth: 1.15, phase: 1.9 },
+        { amplitude: 10, frequency: 0.0078, speed: 0.95, yRatio: 0.62, alpha: 0.08, lineWidth: 1.0, phase: 3.7 }
+      ];
+
+      const drawWhatsNextWaves = (timeSeconds) => {
+        if (waveDisposed || waveWidth <= 0 || waveHeight <= 0) return;
+
+        const isLight = document.body.classList.contains('light-theme');
+        const rgb = isLight ? '2, 132, 199' : '12, 242, 255';
+        const stepX = waveWidth <= 640 ? 10 : 8;
+
+        whatsNextCtx.clearRect(0, 0, waveWidth, waveHeight);
+
+        waveCurves.forEach((curve) => {
+          const baseY = waveHeight * curve.yRatio;
+          const alpha = isLight ? curve.alpha * 1.15 : curve.alpha;
+
+          whatsNextCtx.beginPath();
+          for (let x = 0; x <= waveWidth + stepX; x += stepX) {
+            const clampedX = Math.min(x, waveWidth);
+            const y =
+              baseY
+              + Math.sin(clampedX * curve.frequency + timeSeconds * curve.speed + curve.phase) * curve.amplitude
+              + Math.cos(clampedX * (curve.frequency * 0.55) - timeSeconds * (curve.speed * 0.6)) * (curve.amplitude * 0.35);
+
+            if (x === 0) {
+              whatsNextCtx.moveTo(clampedX, y);
+            } else {
+              whatsNextCtx.lineTo(clampedX, y);
+            }
+          }
+
+          whatsNextCtx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+          whatsNextCtx.lineWidth = curve.lineWidth;
+          whatsNextCtx.stroke();
+        });
+      };
+
+      const stopWhatsNextWaves = () => {
+        if (waveFrame !== null) {
+          window.cancelAnimationFrame(waveFrame);
+          waveFrame = null;
+        }
+        lastWaveTick = 0;
+      };
+
+      const animateWhatsNextWaves = (timestamp) => {
+        waveFrame = null;
+        if (!waveVisible || document.hidden || reducedMotionQuery.matches || waveDisposed) return;
+
+        if (lastWaveTick > 0) {
+          waveElapsed += Math.min((timestamp - lastWaveTick) / 1000, 0.05);
+        }
+        lastWaveTick = timestamp;
+
+        drawWhatsNextWaves(waveElapsed);
+        waveFrame = window.requestAnimationFrame(animateWhatsNextWaves);
+      };
+
+      const startWhatsNextWaves = () => {
+        if (waveFrame !== null || !waveVisible || document.hidden || reducedMotionQuery.matches || waveDisposed) return;
+        waveFrame = window.requestAnimationFrame(animateWhatsNextWaves);
+      };
+
+      const resizeWhatsNextWaves = () => {
+        const bounds = whatsNextSection.getBoundingClientRect();
+        waveWidth = Math.max(1, Math.round(bounds.width));
+        waveHeight = Math.max(1, Math.round(bounds.height));
+        waveDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        whatsNextCanvas.width = Math.round(waveWidth * waveDpr);
+        whatsNextCanvas.height = Math.round(waveHeight * waveDpr);
+        whatsNextCtx.setTransform(waveDpr, 0, 0, waveDpr, 0, 0);
+
+        drawWhatsNextWaves(waveElapsed);
+        startWhatsNextWaves();
+      };
+
+      const handleWhatsNextMotion = () => {
+        stopWhatsNextWaves();
+        drawWhatsNextWaves(waveElapsed);
+        startWhatsNextWaves();
+      };
+
+      const handleWhatsNextVisibility = () => {
+        if (document.hidden) {
+          stopWhatsNextWaves();
+        } else {
+          drawWhatsNextWaves(waveElapsed);
+          startWhatsNextWaves();
+        }
+      };
+
+      const waveObserver = new IntersectionObserver(([entry]) => {
+        waveVisible = entry.isIntersecting;
+        if (waveVisible) {
+          drawWhatsNextWaves(waveElapsed);
+          startWhatsNextWaves();
+        } else {
+          stopWhatsNextWaves();
+        }
+      });
+
+      const waveResizeObserver = new ResizeObserver(resizeWhatsNextWaves);
+      const waveThemeObserver = new MutationObserver(() => drawWhatsNextWaves(waveElapsed));
+
+      waveObserver.observe(whatsNextSection);
+      waveResizeObserver.observe(whatsNextSection);
+      waveThemeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      document.addEventListener('visibilitychange', handleWhatsNextVisibility);
+      window.addEventListener('pageshow', handleWhatsNextVisibility);
+      reducedMotionQuery.addEventListener('change', handleWhatsNextMotion);
+
+      resizeWhatsNextWaves();
+
+      window.addEventListener('pagehide', (event) => {
+        if (event.persisted) return;
+        waveDisposed = true;
+        stopWhatsNextWaves();
+        waveObserver.disconnect();
+        waveResizeObserver.disconnect();
+        waveThemeObserver.disconnect();
+        document.removeEventListener('visibilitychange', handleWhatsNextVisibility);
+        window.removeEventListener('pageshow', handleWhatsNextVisibility);
+        reducedMotionQuery.removeEventListener('change', handleWhatsNextMotion);
+      }, { once: true });
+    }

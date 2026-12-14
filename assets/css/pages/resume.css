@@ -1192,46 +1192,6 @@
     }
 
     /* ==========================================================================
-       FINAL RECRUITER CTA (Prompt Section 19)
-       ========================================================================== */
-    .cta-section {
-      padding: 60px 0;
-      background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-surface) 100%);
-      border-top: 1px solid var(--border-subtle);
-      text-align: center;
-    }
-
-    .cta-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .cta-heading {
-      font-size: 2.2rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .cta-subtext {
-      font-size: 1rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .cta-actions {
-      display: flex;
-      gap: 16px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    /* ==========================================================================
        INTERACTIVE FULL-PAGE RESUME VIEWER MODAL
        ========================================================================== */
     .resume-modal-backdrop {

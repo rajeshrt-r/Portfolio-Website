@@ -260,18 +260,50 @@
     }
 
     /* ==========================================================================
-       SECTION 1: PAGE HERO (Panoramic Sunset Mountain Landscape)
+       SECTION 1: PAGE HERO (Experience & Milestones Header Backdrop)
        ========================================================================== */
     .experience-hero {
-      position: relative;
-      padding: 64px 0 68px;
-      border-bottom: 1px solid var(--border-subtle);
-      background-color: var(--bg-base);
-      overflow: hidden;
+      position: relative; /* Creates positioning context for hero grid layers */
+      padding: 64px 0 68px; /* Comfortable vertical spacing on desktop */
+      border-bottom: 1px solid var(--border-subtle); /* Subtle divider below header */
+      background-color: #010811; /* Dark fallback before image loads */
+      background-image:
+        /* Left-to-right & vertical dark overlays preserve text contrast over bright path highlights */
+        linear-gradient(90deg, rgba(1, 8, 17, 0.85) 0%, rgba(1, 8, 17, 0.56) 48%, rgba(1, 8, 17, 0.22) 82%, rgba(1, 8, 17, 0.4) 100%),
+        linear-gradient(180deg, rgba(1, 8, 17, 0.48) 0%, transparent 25%, transparent 72%, var(--bg-base) 100%),
+        url('../../images/backgrounds/experience-header-bg.jpg'); /* Path relative to assets/css/pages/experience.css */
+      background-size: cover; /* Fills the entire header without distortion */
+      background-position: center; /* Keeps the focal point centered */
+      background-repeat: no-repeat; /* Prevents image tiling */
+      overflow: hidden; /* Clips any overflowing background edges */
     }
 
     body.light-theme .experience-hero {
-      background-color: var(--bg-base);
+      background-color: #010811; /* Keeps dark backdrop consistent across theme toggles */
+      background-image:
+        linear-gradient(90deg, rgba(1, 8, 17, 0.85) 0%, rgba(1, 8, 17, 0.56) 48%, rgba(1, 8, 17, 0.22) 82%, rgba(1, 8, 17, 0.4) 100%),
+        linear-gradient(180deg, rgba(1, 8, 17, 0.48) 0%, transparent 25%, transparent 72%, var(--bg-base) 100%),
+        url('../../images/backgrounds/experience-header-bg.jpg');
+    }
+
+    body.light-theme .experience-hero .eyebrow {
+      color: #0CF2FF;
+    }
+
+    body.light-theme .experience-hero .eyebrow-bar {
+      background: #0CF2FF;
+    }
+
+    body.light-theme .experience-hero .hero-title {
+      color: #FFFFFF;
+    }
+
+    body.light-theme .experience-hero .hero-title .cyan {
+      color: #0CF2FF;
+    }
+
+    body.light-theme .experience-hero .hero-desc {
+      color: #CBD5E1;
     }
 
     .hero-grid {
@@ -301,31 +333,6 @@
       color: var(--text-secondary);
       line-height: 1.68;
       max-width: 580px;
-    }
-
-    /* Right Cursive Callout */
-    .hero-right-callout {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      position: relative;
-    }
-
-    .script-opportunity-tag {
-      font-family: var(--font-script);
-      font-size: 2.8rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      line-height: 1.1;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 20px var(--cyan-glow);
-      text-align: right;
-      transform: rotate(5deg);
-      pointer-events: none;
-    }
-
-    body.light-theme .script-opportunity-tag {
-      color: #0F172A;
-      text-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
     }
 
     /* ==========================================================================
@@ -949,9 +956,79 @@
        SECTION 3: CAREER PROGRESSION RIBBON (Master Prompt Section 14)
        ========================================================================== */
     .progression-section {
+      position: relative;
       padding: 56px 0;
       border-bottom: 1px solid var(--border-subtle);
-      background: radial-gradient(circle at 50% 50%, rgba(12, 242, 255, 0.04) 0%, transparent 70%);
+      background-color: var(--bg-base);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .progression-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 68% 72% at 50% 55%, rgba(12, 242, 255, 0.08) 0%, transparent 72%),
+        radial-gradient(rgba(12, 242, 255, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px;
+      mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, black 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, black 35%, transparent 100%);
+    }
+
+    .progression-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 46% 52% at 72% 68%, rgba(12, 242, 255, 0.12) 0%, transparent 72%);
+      animation: progression-halo-pulse 10s ease-in-out infinite alternate;
+      will-change: opacity, transform;
+    }
+
+    .progression-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      z-index: 1;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 88%, transparent 100%);
+    }
+
+    .progression-section > .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    body.light-theme .progression-bg {
+      background-image:
+        radial-gradient(ellipse 68% 72% at 50% 55%, rgba(2, 132, 199, 0.08) 0%, transparent 72%),
+        radial-gradient(rgba(2, 132, 199, 0.14) 1px, transparent 1px);
+    }
+
+    body.light-theme .progression-bg::after {
+      background: radial-gradient(ellipse 46% 52% at 72% 68%, rgba(2, 132, 199, 0.1) 0%, transparent 72%);
+    }
+
+    @keyframes progression-halo-pulse {
+      0% {
+        opacity: 0.45;
+        transform: scale(0.96);
+      }
+      100% {
+        opacity: 0.95;
+        transform: scale(1.06);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progression-bg::after {
+        animation: none;
+        transform: none;
+      }
     }
 
     .progression-header {
@@ -1164,8 +1241,9 @@
         grid-template-columns: 1fr;
       }
 
-      .hero-right-callout {
-        justify-content: flex-start;
+      .experience-hero {
+        padding: 56px 0 60px; /* Balanced tablet vertical padding */
+        background-position: 62% center; /* Keeps summit beacon visible on tablet screens */
       }
     }
 
@@ -1194,6 +1272,11 @@
     @media (max-width: 680px) {
       .container {
         padding: 0 20px;
+      }
+
+      .experience-hero {
+        padding: 48px 0 52px; /* Compact mobile vertical padding */
+        background-position: 68% center; /* Keeps glowing milestone path visible on mobile */
       }
 
       .hero-title {

@@ -333,3 +333,178 @@
                 nameInput.focus();
             });
         }
+
+        // 12. Scoped expanding signal ripples background animation for #cta section only.
+        const ctaSection = document.getElementById('cta');
+        const ctaCanvas = ctaSection?.querySelector('.cta-signal');
+        const ctaCtx = ctaCanvas?.getContext('2d');
+
+        if (ctaSection && ctaCanvas && ctaCtx) {
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let ctaWidth = 0;
+            let ctaHeight = 0;
+            let ctaDpr = 1;
+            let ctaFrame = null;
+            let lastCtaTick = 0;
+            let ctaElapsed = 0;
+            let ctaVisible = false;
+            let ctaDisposed = false;
+
+            const ringCount = 4;
+            const cycleSeconds = 7.2;
+            const motes = Array.from({ length: 14 }, (_, index) => ({
+                angle: (Math.PI * 2 * index) / 14 + (index % 2) * 0.22,
+                speed: 0.12 + (index % 4) * 0.035,
+                phase: (index / 14),
+                radius: 1.1 + (index % 3) * 0.45
+            }));
+
+            const getSignalOrigin = (width, height) => ({
+                x: width <= 1024 ? width * 0.5 : width * 0.78,
+                y: width <= 1024 ? height * 0.62 : height * 0.52
+            });
+
+            const drawCtaSignal = (timeSeconds) => {
+                if (ctaDisposed || ctaWidth <= 0 || ctaHeight <= 0) return;
+
+                const isLight = document.body.classList.contains('light-theme');
+                const rgb = isLight ? '2, 132, 199' : '12, 242, 255';
+                const origin = getSignalOrigin(ctaWidth, ctaHeight);
+                const maxRadius = Math.max(240, Math.min(ctaWidth * 0.48, 460));
+
+                ctaCtx.clearRect(0, 0, ctaWidth, ctaHeight);
+
+                // Soft beacon glow at the signal origin
+                const beaconGlow = ctaCtx.createRadialGradient(origin.x, origin.y, 0, origin.x, origin.y, 68);
+                beaconGlow.addColorStop(0, `rgba(${rgb}, ${isLight ? 0.14 : 0.18})`);
+                beaconGlow.addColorStop(1, `rgba(${rgb}, 0)`);
+                ctaCtx.fillStyle = beaconGlow;
+                ctaCtx.beginPath();
+                ctaCtx.arc(origin.x, origin.y, 68, 0, Math.PI * 2);
+                ctaCtx.fill();
+
+                // Expanding concentric signal rings
+                for (let i = 0; i < ringCount; i++) {
+                    const progress = ((timeSeconds / cycleSeconds) + (i / ringCount)) % 1;
+                    const eased = 1 - Math.pow(1 - progress, 2);
+                    const radius = 18 + eased * maxRadius;
+                    const alpha = Math.sin(progress * Math.PI) * (isLight ? 0.18 : 0.2);
+
+                    if (alpha > 0.005) {
+                        ctaCtx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                        ctaCtx.lineWidth = 1.15;
+                        ctaCtx.beginPath();
+                        ctaCtx.arc(origin.x, origin.y, radius, 0, Math.PI * 2);
+                        ctaCtx.stroke();
+                    }
+                }
+
+                // Subtle outward-drifting signal motes
+                motes.forEach((mote) => {
+                    const progress = (timeSeconds * mote.speed + mote.phase) % 1;
+                    const dist = 24 + progress * (maxRadius * 0.85);
+                    const angle = mote.angle + timeSeconds * 0.04;
+                    const x = origin.x + Math.cos(angle) * dist;
+                    const y = origin.y + Math.sin(angle) * dist * 0.65;
+                    const alpha = Math.sin(progress * Math.PI) * (isLight ? 0.34 : 0.42);
+
+                    if (alpha > 0.01) {
+                        ctaCtx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                        ctaCtx.beginPath();
+                        ctaCtx.arc(x, y, mote.radius, 0, Math.PI * 2);
+                        ctaCtx.fill();
+                    }
+                });
+            };
+
+            const stopCtaSignal = () => {
+                if (ctaFrame !== null) {
+                    window.cancelAnimationFrame(ctaFrame);
+                    ctaFrame = null;
+                }
+                lastCtaTick = 0;
+            };
+
+            const animateCtaSignal = (timestamp) => {
+                ctaFrame = null;
+                if (!ctaVisible || document.hidden || reducedMotionQuery.matches || ctaDisposed) return;
+
+                if (lastCtaTick > 0) {
+                    ctaElapsed += Math.min((timestamp - lastCtaTick) / 1000, 0.05);
+                }
+                lastCtaTick = timestamp;
+
+                drawCtaSignal(ctaElapsed);
+                ctaFrame = window.requestAnimationFrame(animateCtaSignal);
+            };
+
+            const startCtaSignal = () => {
+                if (ctaFrame !== null || !ctaVisible || document.hidden || reducedMotionQuery.matches || ctaDisposed) return;
+                ctaFrame = window.requestAnimationFrame(animateCtaSignal);
+            };
+
+            const resizeCtaSignal = () => {
+                const bounds = ctaSection.getBoundingClientRect();
+                ctaWidth = Math.max(1, Math.round(bounds.width));
+                ctaHeight = Math.max(1, Math.round(bounds.height));
+                ctaDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                ctaCanvas.width = Math.round(ctaWidth * ctaDpr);
+                ctaCanvas.height = Math.round(ctaHeight * ctaDpr);
+                ctaCtx.setTransform(ctaDpr, 0, 0, ctaDpr, 0, 0);
+
+                drawCtaSignal(reducedMotionQuery.matches ? 1.8 : ctaElapsed);
+                startCtaSignal();
+            };
+
+            const handleCtaSignalMotion = () => {
+                stopCtaSignal();
+                drawCtaSignal(reducedMotionQuery.matches ? 1.8 : ctaElapsed);
+                startCtaSignal();
+            };
+
+            const handleCtaSignalVisibility = () => {
+                if (document.hidden) {
+                    stopCtaSignal();
+                } else {
+                    drawCtaSignal(reducedMotionQuery.matches ? 1.8 : ctaElapsed);
+                    startCtaSignal();
+                }
+            };
+
+            const ctaObserver = new IntersectionObserver(([entry]) => {
+                ctaVisible = entry.isIntersecting;
+                if (ctaVisible) {
+                    drawCtaSignal(reducedMotionQuery.matches ? 1.8 : ctaElapsed);
+                    startCtaSignal();
+                } else {
+                    stopCtaSignal();
+                }
+            });
+
+            const ctaResizeObserver = new ResizeObserver(resizeCtaSignal);
+            const ctaThemeObserver = new MutationObserver(() => {
+                drawCtaSignal(reducedMotionQuery.matches ? 1.8 : ctaElapsed);
+            });
+
+            ctaObserver.observe(ctaSection);
+            ctaResizeObserver.observe(ctaSection);
+            ctaThemeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            document.addEventListener('visibilitychange', handleCtaSignalVisibility);
+            window.addEventListener('pageshow', handleCtaSignalVisibility);
+            reducedMotionQuery.addEventListener('change', handleCtaSignalMotion);
+
+            resizeCtaSignal();
+
+            window.addEventListener('pagehide', (event) => {
+                if (event.persisted) return;
+                ctaDisposed = true;
+                stopCtaSignal();
+                ctaObserver.disconnect();
+                ctaResizeObserver.disconnect();
+                ctaThemeObserver.disconnect();
+                document.removeEventListener('visibilitychange', handleCtaSignalVisibility);
+                window.removeEventListener('pageshow', handleCtaSignalVisibility);
+                reducedMotionQuery.removeEventListener('change', handleCtaSignalMotion);
+            }, { once: true });
+        }

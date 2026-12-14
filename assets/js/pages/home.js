@@ -476,3 +476,285 @@
         }
       }
     }
+
+    // Scoped neural constellation background animation for the CTA section only.
+    const ctaSection = document.querySelector('.cta-section');
+    const ctaCanvas = ctaSection?.querySelector('.cta-network');
+    const ctaCtx = ctaCanvas?.getContext('2d');
+
+    if (ctaSection && ctaCanvas && ctaCtx) {
+      let ctaWidth = 0;
+      let ctaHeight = 0;
+      let ctaDpr = 1;
+      let ctaFrame = null;
+      let lastCtaTick = 0;
+      let ctaVisible = false;
+      let ctaDisposed = false;
+      let ctaPointer = null;
+      let ctaNodes = [];
+
+      const getNodeTargetCount = (width) => (width <= 640 ? 16 : width <= 1024 ? 24 : 32);
+
+      const createCtaNode = (width, height) => {
+        const speed = 10 + Math.random() * 14;
+        const angle = Math.random() * Math.PI * 2;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: 1.3 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2
+        };
+      };
+
+      const syncCtaNodes = (width, height) => {
+        const target = getNodeTargetCount(width);
+        if (ctaNodes.length === 0) {
+          ctaNodes = Array.from({ length: target }, () => createCtaNode(width, height));
+          return;
+        }
+        ctaNodes.forEach((node) => {
+          node.x = Math.min(Math.max(node.x, 0), width);
+          node.y = Math.min(Math.max(node.y, 0), height);
+        });
+        while (ctaNodes.length < target) {
+          ctaNodes.push(createCtaNode(width, height));
+        }
+        if (ctaNodes.length > target) {
+          ctaNodes.length = target;
+        }
+      };
+
+      const drawCtaNetwork = (timeSeconds) => {
+        if (ctaDisposed || ctaWidth <= 0 || ctaHeight <= 0) return;
+
+        const isLight = document.body.classList.contains('light-theme');
+        const rgb = isLight ? '2, 132, 199' : '12, 242, 255';
+        const linkDist = ctaWidth <= 640 ? 105 : 135;
+        const pointerDist = 155;
+
+        ctaCtx.clearRect(0, 0, ctaWidth, ctaHeight);
+
+        for (let i = 0; i < ctaNodes.length; i++) {
+          const a = ctaNodes[i];
+
+          for (let j = i + 1; j < ctaNodes.length; j++) {
+            const b = ctaNodes[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < linkDist) {
+              const alpha = (1 - dist / linkDist) * (isLight ? 0.16 : 0.18);
+              ctaCtx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+              ctaCtx.lineWidth = 0.85;
+              ctaCtx.beginPath();
+              ctaCtx.moveTo(a.x, a.y);
+              ctaCtx.lineTo(b.x, b.y);
+              ctaCtx.stroke();
+            }
+          }
+
+          if (ctaPointer) {
+            const pdx = ctaPointer.x - a.x;
+            const pdy = ctaPointer.y - a.y;
+            const pDist = Math.hypot(pdx, pdy);
+            if (pDist < pointerDist) {
+              const pAlpha = (1 - pDist / pointerDist) * (isLight ? 0.24 : 0.28);
+              ctaCtx.strokeStyle = `rgba(${rgb}, ${pAlpha.toFixed(3)})`;
+              ctaCtx.lineWidth = 1;
+              ctaCtx.beginPath();
+              ctaCtx.moveTo(a.x, a.y);
+              ctaCtx.lineTo(ctaPointer.x, ctaPointer.y);
+              ctaCtx.stroke();
+            }
+          }
+
+          const pulse = 0.68 + 0.32 * Math.sin(timeSeconds * 1.6 + a.phase);
+          const nodeAlpha = (isLight ? 0.42 : 0.55) * pulse;
+
+          ctaCtx.fillStyle = `rgba(${rgb}, ${nodeAlpha.toFixed(3)})`;
+          ctaCtx.beginPath();
+          ctaCtx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
+          ctaCtx.fill();
+        }
+      };
+
+      const stepCtaNodes = (dt) => {
+        for (let i = 0; i < ctaNodes.length; i++) {
+          const node = ctaNodes[i];
+          node.x += node.vx * dt;
+          node.y += node.vy * dt;
+
+          if (node.x < 0) {
+            node.x = 0;
+            node.vx = Math.abs(node.vx);
+          } else if (node.x > ctaWidth) {
+            node.x = ctaWidth;
+            node.vx = -Math.abs(node.vx);
+          }
+
+          if (node.y < 0) {
+            node.y = 0;
+            node.vy = Math.abs(node.vy);
+          } else if (node.y > ctaHeight) {
+            node.y = ctaHeight;
+            node.vy = -Math.abs(node.vy);
+          }
+        }
+      };
+
+      const stopCtaAnimation = () => {
+        if (ctaFrame !== null) {
+          window.cancelAnimationFrame(ctaFrame);
+          ctaFrame = null;
+        }
+        lastCtaTick = 0;
+      };
+
+      const animateCtaNetwork = (timestamp) => {
+        ctaFrame = null;
+        if (!ctaVisible || document.hidden || reducedMotion.matches || ctaDisposed) return;
+
+        const dt = lastCtaTick > 0 ? Math.min((timestamp - lastCtaTick) / 1000, 0.05) : 0.016;
+        lastCtaTick = timestamp;
+
+        stepCtaNodes(dt);
+        drawCtaNetwork(timestamp / 1000);
+        ctaFrame = window.requestAnimationFrame(animateCtaNetwork);
+      };
+
+      const startCtaAnimation = () => {
+        if (ctaFrame !== null || !ctaVisible || document.hidden || reducedMotion.matches || ctaDisposed) return;
+        ctaFrame = window.requestAnimationFrame(animateCtaNetwork);
+      };
+
+      const resizeCtaCanvas = () => {
+        const bounds = ctaSection.getBoundingClientRect();
+        ctaWidth = Math.max(1, Math.round(bounds.width));
+        ctaHeight = Math.max(1, Math.round(bounds.height));
+        ctaDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        ctaCanvas.width = Math.round(ctaWidth * ctaDpr);
+        ctaCanvas.height = Math.round(ctaHeight * ctaDpr);
+        ctaCtx.setTransform(ctaDpr, 0, 0, ctaDpr, 0, 0);
+
+        syncCtaNodes(ctaWidth, ctaHeight);
+        drawCtaNetwork(performance.now() / 1000);
+        startCtaAnimation();
+      };
+
+      const handleCtaPointerMove = (event) => {
+        if (!supportsTilt.matches || reducedMotion.matches) return;
+        const bounds = ctaSection.getBoundingClientRect();
+        ctaPointer = {
+          x: event.clientX - bounds.left,
+          y: event.clientY - bounds.top
+        };
+      };
+
+      const handleCtaPointerLeave = () => {
+        ctaPointer = null;
+      };
+
+      const handleCtaMotionChange = () => {
+        stopCtaAnimation();
+        if (reducedMotion.matches) {
+          ctaPointer = null;
+        }
+        drawCtaNetwork(performance.now() / 1000);
+        startCtaAnimation();
+      };
+
+      const handleCtaVisibility = () => {
+        if (document.hidden) {
+          stopCtaAnimation();
+        } else {
+          drawCtaNetwork(performance.now() / 1000);
+          startCtaAnimation();
+        }
+      };
+
+      const ctaObserver = new IntersectionObserver(([entry]) => {
+        ctaVisible = entry.isIntersecting;
+        if (ctaVisible) {
+          drawCtaNetwork(performance.now() / 1000);
+          startCtaAnimation();
+        } else {
+          stopCtaAnimation();
+        }
+      });
+
+      const ctaResizeObserver = new ResizeObserver(resizeCtaCanvas);
+      const ctaThemeObserver = new MutationObserver(() => drawCtaNetwork(performance.now() / 1000));
+
+      ctaObserver.observe(ctaSection);
+      ctaResizeObserver.observe(ctaSection);
+      ctaThemeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      ctaSection.addEventListener('pointermove', handleCtaPointerMove);
+      ctaSection.addEventListener('pointerleave', handleCtaPointerLeave);
+      document.addEventListener('visibilitychange', handleCtaVisibility);
+      window.addEventListener('pageshow', handleCtaVisibility);
+      reducedMotion.addEventListener('change', handleCtaMotionChange);
+
+      resizeCtaCanvas();
+
+      window.addEventListener('pagehide', (event) => {
+        if (event.persisted) return;
+        ctaDisposed = true;
+        stopCtaAnimation();
+        ctaObserver.disconnect();
+        ctaResizeObserver.disconnect();
+        ctaThemeObserver.disconnect();
+        ctaSection.removeEventListener('pointermove', handleCtaPointerMove);
+        ctaSection.removeEventListener('pointerleave', handleCtaPointerLeave);
+        document.removeEventListener('visibilitychange', handleCtaVisibility);
+        window.removeEventListener('pageshow', handleCtaVisibility);
+        reducedMotion.removeEventListener('change', handleCtaMotionChange);
+      }, { once: true });
+    }
+
+    // Scoped blue arrow click animation for the CTA "Get in Touch" button.
+    const ctaTouchBtn = document.querySelector('.cta-section .cta-touch-btn');
+    if (ctaTouchBtn) {
+      let ctaTouchTimer = null;
+
+      const resetCtaTouchBtn = () => {
+        if (ctaTouchTimer !== null) {
+          window.clearTimeout(ctaTouchTimer);
+          ctaTouchTimer = null;
+        }
+        ctaTouchBtn.classList.remove('is-animating');
+      };
+
+      ctaTouchBtn.addEventListener('click', (event) => {
+        if (
+          event.defaultPrevented
+          || event.button !== 0
+          || event.metaKey
+          || event.ctrlKey
+          || event.shiftKey
+          || event.altKey
+          || ctaTouchBtn.target === '_blank'
+          || reducedMotion.matches
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+        if (ctaTouchTimer !== null) return;
+
+        ctaTouchBtn.classList.remove('is-animating');
+        void ctaTouchBtn.offsetWidth;
+        ctaTouchBtn.classList.add('is-animating');
+
+        const destination = ctaTouchBtn.href;
+        ctaTouchTimer = window.setTimeout(() => {
+          ctaTouchTimer = null;
+          window.location.href = destination;
+        }, 260);
+      });
+
+      window.addEventListener('pageshow', resetCtaTouchBtn);
+    }

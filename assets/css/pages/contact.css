@@ -1160,21 +1160,76 @@
             padding: 70px 0;
             border-top: 1px solid var(--border-subtle);
             overflow: hidden;
+            isolation: isolate;
         }
 
         .cta-bg {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, var(--bg-base) 0%, rgba(1, 8, 17, 0.8) 100%);
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            background:
+                radial-gradient(ellipse 65% 80% at 75% 55%, rgba(12, 242, 255, 0.1) 0%, transparent 68%),
+                radial-gradient(ellipse 70% 70% at 25% 100%, rgba(79, 142, 247, 0.08) 0%, transparent 70%),
+                linear-gradient(to top, var(--bg-base) 0%, rgba(1, 8, 17, 0.78) 55%, var(--bg-base) 100%);
+            pointer-events: none;
             z-index: 0;
+        }
+
+        .cta-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(12, 242, 255, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+            opacity: 0.45;
+            mask-image: radial-gradient(ellipse 80% 75% at 65% 50%, black 20%, transparent 88%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 75% at 65% 50%, black 20%, transparent 88%);
+            animation: cta-contact-breathe 14s ease-in-out infinite alternate;
+            will-change: opacity;
+        }
+
+        .cta-signal {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+            z-index: 1;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+        }
+
+        body.light-theme .cta-bg {
+            background:
+                radial-gradient(ellipse 65% 80% at 75% 55%, rgba(2, 132, 199, 0.09) 0%, transparent 68%),
+                radial-gradient(ellipse 70% 70% at 25% 100%, rgba(56, 189, 248, 0.08) 0%, transparent 70%),
+                linear-gradient(to top, var(--bg-base) 0%, rgba(237, 242, 247, 0.78) 55%, var(--bg-base) 100%);
+        }
+
+        body.light-theme .cta-bg::before {
+            background-image: radial-gradient(rgba(2, 132, 199, 0.16) 1px, transparent 1px);
+            opacity: 0.5;
+        }
+
+        @keyframes cta-contact-breathe {
+            0% {
+                opacity: 0.28;
+            }
+            100% {
+                opacity: 0.62;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cta-bg::before {
+                animation: none;
+                opacity: 0.35;
+            }
         }
 
         .cta-container {
             position: relative;
-            z-index: 1;
+            z-index: 2;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 40px;

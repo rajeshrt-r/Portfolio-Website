@@ -1,5 +1,13 @@
 // 1. Certificate Data for Verified Credential Modal
     const certDetailsData = {
+      'ai-agents': {
+        title: "AI Agents with Large Language Models (LLMs)",
+        issuer: "JClick Solutions",
+        date: "27 Jul 2026 – 31 Jul 2026",
+        id: "JCS/VAC/026/41",
+        skills: "AI Agents, Large Language Models (LLMs), Prompt Engineering, Artificial Intelligence, Autonomous Agents",
+        svg: `<img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/certifications/ai-agents-llm-jclick-solutions.jpg" alt="AI Agents with Large Language Models (LLMs) Certificate - JClick Solutions" style="width: 100%; height: auto; max-height: 480px; object-fit: contain; border-radius: 6px;">`
+      },
       cyber: {
         title: "Cybersecurity & Ethical Hacking",
         issuer: "Cappriciosec University",
@@ -156,3 +164,210 @@
     }
 
     // 5. Scroll to top button
+
+    // 6. Scoped ascending growth streams & pathway pulse for #career-progression only.
+    const progressionSection = document.getElementById('career-progression');
+    const progressionCanvas = progressionSection?.querySelector('.progression-canvas');
+    const progressionCtx = progressionCanvas?.getContext('2d');
+
+    if (progressionSection && progressionCanvas && progressionCtx) {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let progWidth = 0;
+      let progHeight = 0;
+      let progDpr = 1;
+      let progFrame = null;
+      let lastProgTick = 0;
+      let progElapsed = 0;
+      let progVisible = false;
+      let progDisposed = false;
+      let growthBars = [];
+
+      const pathwayTracks = [
+        { yRatio: 0.68, speed: 0.16, phase: 0.0, alpha: 0.11 },
+        { yRatio: 0.76, speed: 0.21, phase: 0.38, alpha: 0.15 },
+        { yRatio: 0.84, speed: 0.14, phase: 0.72, alpha: 0.09 }
+      ];
+
+      const buildGrowthBars = (width) => {
+        const count = width <= 640 ? 14 : width <= 1024 ? 20 : 26;
+        growthBars = Array.from({ length: count }, (_, idx) => {
+          const xNorm = (idx + 0.5) / count;
+          return {
+            xNorm,
+            speed: 0.14 + (idx % 5) * 0.032,
+            phase: (idx * 0.37) % 1,
+            maxHeight: 28 + xNorm * 58 + (idx % 3) * 12,
+            width: idx % 3 === 0 ? 2 : 1.5,
+            baseAlpha: 0.08 + xNorm * 0.12
+          };
+        });
+      };
+
+      const drawGrowthFramework = (timeSeconds) => {
+        if (progDisposed || progWidth <= 0 || progHeight <= 0) return;
+
+        const isLight = document.body.classList.contains('light-theme');
+        const rgb = isLight ? '2, 132, 199' : '12, 242, 255';
+
+        progressionCtx.clearRect(0, 0, progWidth, progHeight);
+
+        // Subtle horizontal progression tracks + left-to-right glowing pulses
+        pathwayTracks.forEach((track) => {
+          const y = progHeight * track.yRatio;
+
+          const lineGrad = progressionCtx.createLinearGradient(0, y, progWidth, y);
+          lineGrad.addColorStop(0, `rgba(${rgb}, 0)`);
+          lineGrad.addColorStop(0.18, `rgba(${rgb}, ${(track.alpha * 0.45).toFixed(3)})`);
+          lineGrad.addColorStop(0.82, `rgba(${rgb}, ${(track.alpha * 0.75).toFixed(3)})`);
+          lineGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+
+          progressionCtx.strokeStyle = lineGrad;
+          progressionCtx.lineWidth = 1;
+          progressionCtx.beginPath();
+          progressionCtx.moveTo(0, y);
+          progressionCtx.lineTo(progWidth, y);
+          progressionCtx.stroke();
+
+          const pulsePos = ((timeSeconds * track.speed + track.phase) % 1.2) - 0.1;
+          const pulseX = pulsePos * progWidth;
+          const trailWidth = Math.min(140, progWidth * 0.16);
+
+          const pulseGrad = progressionCtx.createLinearGradient(pulseX - trailWidth, y, pulseX, y);
+          pulseGrad.addColorStop(0, `rgba(${rgb}, 0)`);
+          pulseGrad.addColorStop(0.7, `rgba(${rgb}, ${(track.alpha * 1.4).toFixed(3)})`);
+          pulseGrad.addColorStop(1, `rgba(${rgb}, ${(track.alpha * 2.4).toFixed(3)})`);
+
+          progressionCtx.strokeStyle = pulseGrad;
+          progressionCtx.lineWidth = 1.6;
+          progressionCtx.beginPath();
+          progressionCtx.moveTo(pulseX - trailWidth, y);
+          progressionCtx.lineTo(pulseX, y);
+          progressionCtx.stroke();
+
+          progressionCtx.fillStyle = `rgba(${rgb}, ${(track.alpha * 2.8).toFixed(3)})`;
+          progressionCtx.beginPath();
+          progressionCtx.arc(pulseX, y, 2.1, 0, Math.PI * 2);
+          progressionCtx.fill();
+        });
+
+        // Ascending light-streams rising from bottom horizon toward the right
+        growthBars.forEach((bar) => {
+          const progress = (timeSeconds * bar.speed + bar.phase) % 1;
+          const x = bar.xNorm * progWidth;
+          const bottomY = progHeight - progress * (progHeight * 0.62);
+          const topY = bottomY - bar.maxHeight;
+          const fadeAlpha = Math.sin(progress * Math.PI) * bar.baseAlpha * (isLight ? 1.15 : 1);
+
+          if (fadeAlpha <= 0.005) return;
+
+          const barGrad = progressionCtx.createLinearGradient(x, bottomY, x, topY);
+          barGrad.addColorStop(0, `rgba(${rgb}, 0)`);
+          barGrad.addColorStop(0.45, `rgba(${rgb}, ${fadeAlpha.toFixed(3)})`);
+          barGrad.addColorStop(1, `rgba(${rgb}, ${(fadeAlpha * 1.5).toFixed(3)})`);
+
+          progressionCtx.strokeStyle = barGrad;
+          progressionCtx.lineWidth = bar.width;
+          progressionCtx.beginPath();
+          progressionCtx.moveTo(x, bottomY);
+          progressionCtx.lineTo(x, topY);
+          progressionCtx.stroke();
+
+          progressionCtx.fillStyle = `rgba(${rgb}, ${(fadeAlpha * 1.8).toFixed(3)})`;
+          progressionCtx.beginPath();
+          progressionCtx.arc(x, topY, 1.4, 0, Math.PI * 2);
+          progressionCtx.fill();
+        });
+      };
+
+      const stopGrowthAnimation = () => {
+        if (progFrame !== null) {
+          window.cancelAnimationFrame(progFrame);
+          progFrame = null;
+        }
+        lastProgTick = 0;
+      };
+
+      const animateGrowthFramework = (timestamp) => {
+        progFrame = null;
+        if (!progVisible || document.hidden || reducedMotionQuery.matches || progDisposed) return;
+
+        if (lastProgTick > 0) {
+          progElapsed += Math.min((timestamp - lastProgTick) / 1000, 0.05);
+        }
+        lastProgTick = timestamp;
+
+        drawGrowthFramework(progElapsed);
+        progFrame = window.requestAnimationFrame(animateGrowthFramework);
+      };
+
+      const startGrowthAnimation = () => {
+        if (progFrame !== null || !progVisible || document.hidden || reducedMotionQuery.matches || progDisposed) return;
+        progFrame = window.requestAnimationFrame(animateGrowthFramework);
+      };
+
+      const resizeGrowthCanvas = () => {
+        const bounds = progressionSection.getBoundingClientRect();
+        progWidth = Math.max(1, Math.round(bounds.width));
+        progHeight = Math.max(1, Math.round(bounds.height));
+        progDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        progressionCanvas.width = Math.round(progWidth * progDpr);
+        progressionCanvas.height = Math.round(progHeight * progDpr);
+        progressionCtx.setTransform(progDpr, 0, 0, progDpr, 0, 0);
+
+        buildGrowthBars(progWidth);
+        drawGrowthFramework(reducedMotionQuery.matches ? 2.4 : progElapsed);
+        startGrowthAnimation();
+      };
+
+      const handleGrowthMotion = () => {
+        stopGrowthAnimation();
+        drawGrowthFramework(reducedMotionQuery.matches ? 2.4 : progElapsed);
+        startGrowthAnimation();
+      };
+
+      const handleGrowthVisibility = () => {
+        if (document.hidden) {
+          stopGrowthAnimation();
+        } else {
+          drawGrowthFramework(reducedMotionQuery.matches ? 2.4 : progElapsed);
+          startGrowthAnimation();
+        }
+      };
+
+      const progObserver = new IntersectionObserver(([entry]) => {
+        progVisible = entry.isIntersecting;
+        if (progVisible) {
+          drawGrowthFramework(reducedMotionQuery.matches ? 2.4 : progElapsed);
+          startGrowthAnimation();
+        } else {
+          stopGrowthAnimation();
+        }
+      });
+
+      const progResizeObserver = new ResizeObserver(resizeGrowthCanvas);
+      const progThemeObserver = new MutationObserver(() => {
+        drawGrowthFramework(reducedMotionQuery.matches ? 2.4 : progElapsed);
+      });
+
+      progObserver.observe(progressionSection);
+      progResizeObserver.observe(progressionSection);
+      progThemeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      document.addEventListener('visibilitychange', handleGrowthVisibility);
+      window.addEventListener('pageshow', handleGrowthVisibility);
+      reducedMotionQuery.addEventListener('change', handleGrowthMotion);
+
+      resizeGrowthCanvas();
+
+      window.addEventListener('pagehide', (event) => {
+        if (event.persisted) return;
+        progDisposed = true;
+        stopGrowthAnimation();
+        progObserver.disconnect();
+        progResizeObserver.disconnect();
+        progThemeObserver.disconnect();
+        document.removeEventListener('visibilitychange', handleGrowthVisibility);
+        window.removeEventListener('pageshow', handleGrowthVisibility);
+        reducedMotionQuery.removeEventListener('change', handleGrowthMotion);
+      }, { once: true });
+    }
