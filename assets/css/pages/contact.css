@@ -22,6 +22,7 @@
             --font-mono: 'JetBrains Mono', monospace;
             --input-bg: #030e1d;
             --input-border: rgba(255, 255, 255, 0.12);
+            --form-error: #F87171;
         }
 
         /* Light Theme Support */
@@ -41,6 +42,7 @@
             --border-hover: rgba(2, 132, 199, 0.45);
             --input-bg: #F8FAFC;
             --input-border: rgba(0, 0, 0, 0.15);
+            --form-error: #B91C1C;
         }
 
         * {
@@ -692,7 +694,7 @@
         }
 
         .form-label {
-            font-size: 0.82rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: var(--text-primary);
             display: flex;
@@ -775,21 +777,33 @@
         .field-footer {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            font-size: 0.74rem;
-            min-height: 18px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.82rem;
+            min-height: 20px;
         }
 
         .error-msg {
-            color: #F87171;
-            font-size: 0.75rem;
+            color: var(--form-error);
+            font-size: 0.85rem;
+            line-height: 1.4;
             display: none;
-            align-items: center;
+            align-items: flex-start;
             gap: 4px;
+        }
+
+        .error-msg i {
+            flex: 0 0 auto;
+            margin-top: 2px;
         }
 
         .error-msg.visible {
             display: flex;
+        }
+
+        .input-control[aria-invalid="true"] {
+            border-color: var(--form-error);
         }
 
         .char-counter {
@@ -1410,8 +1424,21 @@
                 grid-template-columns: 1fr;
             }
 
+            .form-label {
+                font-size: 0.95rem;
+            }
+
             .open-to-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .input-control {
+                min-height: 44px;
+                font-size: 16px;
+            }
+
+            textarea.input-control {
+                min-height: 140px;
             }
         }
 

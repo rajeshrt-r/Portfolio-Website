@@ -14,6 +14,7 @@
         technologies: ["Artificial Intelligence", "PDF Processing"],
         year: "2026",
         status: "In Progress",
+        progress: 25,
         svgIcon: "pdf",
         keyFeatures: [
           "Explore information in PDF documents",
@@ -36,6 +37,7 @@
         technologies: ["Web Development", "Responsive Design"],
         year: "2026",
         status: "In Progress",
+        progress: 25,
         svgIcon: "article",
         keyFeatures: [
           "Browse and discover articles",
@@ -251,6 +253,13 @@
             <h3 class="project-card-title">${p.title}</h3>
             <p class="project-card-desc">${p.shortDesc}</p>
 
+            <div class="project-progress">
+              <div class="project-progress-labels"><span>Current progress</span><span>${p.progress}%</span></div>
+              <div class="project-progress-track" role="progressbar" aria-label="${p.title} completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.progress}">
+                <span class="project-progress-fill" style="width: ${p.progress}%"></span>
+              </div>
+            </div>
+
             <!-- Tech Tags -->
             <div class="card-tech-tags">
               ${p.technologies.map(tag => `<span class="card-tech-tag">${tag}</span>`).join('')}
@@ -269,9 +278,9 @@
                     <i class="fa-solid fa-arrow-up-right-from-square"></i> ${p.liveLabel || 'Live Demo'}
                   </a>
                 ` : `
-                  <span class="card-action-link" onclick="openProjectModal('${p.id}')" title="Read Case Study Details">
+                  <button type="button" class="card-action-link" onclick="openProjectModal('${p.id}')" title="Read Case Study Details">
                     <i class="fa-regular fa-file-lines"></i> Case Study
-                  </span>
+                  </button>
                 `}
               </div>
 
@@ -330,16 +339,24 @@
     const modalLearnings = document.getElementById('modal-learnings');
     const modalGithubBtn = document.getElementById('modal-github-btn');
     const modalLiveBtn = document.getElementById('modal-live-btn');
+    let modalOpener = null;
 
     function openProjectModal(projectId) {
       const p = projectsData.find(item => item.id === projectId);
       if (!p) return;
+
+      modalOpener = document.activeElement;
 
       modalCategory.textContent = p.category;
       modalYear.textContent = p.year;
       modalStatus.textContent = p.status || 'Active';
       modalTitle.textContent = p.title;
       modalOverview.textContent = p.overview;
+      document.getElementById('modal-progress-label').textContent = `${p.progress}% complete`;
+      const modalProgress = document.getElementById('modal-progress');
+      modalProgress.setAttribute('aria-valuenow', p.progress);
+      modalProgress.setAttribute('aria-label', `${p.title} completion`);
+      modalProgress.querySelector('.project-progress-fill').style.width = `${p.progress}%`;
       modalProblem.textContent = p.problem;
       modalSolution.textContent = p.solution;
       modalLearnings.textContent = p.learnings;
@@ -374,6 +391,7 @@
       modalBackdrop.classList.add('open');
       modalBackdrop.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      modalCloseBtn.focus();
       window.location.hash = p.slug;
     }
 
@@ -381,6 +399,10 @@
       modalBackdrop.classList.remove('open');
       modalBackdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (modalOpener instanceof HTMLElement) {
+        modalOpener.focus();
+      }
+      modalOpener = null;
       if (window.location.hash) {
         history.replaceState(null, null, 'projects.html');
       }
@@ -397,8 +419,33 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+      if (!modalBackdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
         closeProjectModal();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        const focusableElements = [...modalBackdrop.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )].filter(element => element.getClientRects().length > 0);
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (!firstElement || !lastElement) {
+          e.preventDefault();
+          modalCloseBtn.focus();
+        } else if (!modalBackdrop.contains(document.activeElement)) {
+          e.preventDefault();
+          (e.shiftKey ? lastElement : firstElement).focus();
+        } else if (e.shiftKey && document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement.focus();
+        } else if (!e.shiftKey && document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement.focus();
+        }
       }
     });
 

@@ -8,7 +8,7 @@ Serve the repository root with a local static server. For example, run `python -
 
 ## Install as an app
 
-The site is configured as an installable progressive web app. Use a secure HTTPS deployment or `localhost`; browsers do not allow app installation when opening files directly from disk. In a supported browser, use the install icon in the address bar or the browser menu. The core pages and styles are cached for offline navigation. Images load from this repository's public `main` branch on GitHub and require an internet connection.
+The site is configured as an installable progressive web app. Use a secure HTTPS deployment or `localhost`; browsers do not allow app installation when opening files directly from disk. In a supported browser, use the install icon in the address bar or the browser menu. The core pages and styles are cached for offline navigation. Images are served from the local `assets/images/` folder and are cached after a successful visit, so images viewed once can be available offline.
 
 ## GitHub Pages deployment
 

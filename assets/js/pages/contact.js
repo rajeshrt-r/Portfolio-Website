@@ -165,10 +165,12 @@
             const val = nameInput.value.trim();
             if (val.length < 2) {
                 nameError.classList.add('visible');
-                nameInput.style.borderColor = '#F87171';
+                nameInput.setAttribute('aria-invalid', 'true');
+                nameInput.style.borderColor = 'var(--form-error)';
                 return false;
             } else {
                 nameError.classList.remove('visible');
+                nameInput.setAttribute('aria-invalid', 'false');
                 nameInput.style.borderColor = '';
                 return true;
             }
@@ -180,10 +182,12 @@
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
             if (!val || !emailPattern.test(val)) {
                 emailError.classList.add('visible');
-                emailInput.style.borderColor = '#F87171';
+                emailInput.setAttribute('aria-invalid', 'true');
+                emailInput.style.borderColor = 'var(--form-error)';
                 return false;
             } else {
                 emailError.classList.remove('visible');
+                emailInput.setAttribute('aria-invalid', 'false');
                 emailInput.style.borderColor = '';
                 return true;
             }
@@ -193,10 +197,12 @@
             const val = subjectInput.value.trim();
             if (val.length < 2) {
                 subjectError.classList.add('visible');
-                subjectInput.style.borderColor = '#F87171';
+                subjectInput.setAttribute('aria-invalid', 'true');
+                subjectInput.style.borderColor = 'var(--form-error)';
                 return false;
             } else {
                 subjectError.classList.remove('visible');
+                subjectInput.setAttribute('aria-invalid', 'false');
                 subjectInput.style.borderColor = '';
                 return true;
             }
@@ -206,10 +212,12 @@
             const val = messageInput.value.trim();
             if (val.length < 10) {
                 messageError.classList.add('visible');
-                messageInput.style.borderColor = '#F87171';
+                messageInput.setAttribute('aria-invalid', 'true');
+                messageInput.style.borderColor = 'var(--form-error)';
                 return false;
             } else {
                 messageError.classList.remove('visible');
+                messageInput.setAttribute('aria-invalid', 'false');
                 messageInput.style.borderColor = '';
                 return true;
             }
@@ -237,6 +245,13 @@
 
             if (!isNameValid || !isEmailValid || !isSubjectValid || !isMessageValid) {
                 showToast("Please fix the errors in the form.");
+                const firstInvalidField = [
+                    [isNameValid, nameInput],
+                    [isEmailValid, emailInput],
+                    [isSubjectValid, subjectInput],
+                    [isMessageValid, messageInput]
+                ].find(([isValid]) => !isValid);
+                if (firstInvalidField) firstInvalidField[1].focus();
                 return;
             }
 

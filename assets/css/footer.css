@@ -16,21 +16,30 @@
       var(--bg-base) 0%,
       rgba(1, 8, 17, 0.30) 20%,
       rgba(1, 8, 17, 0.55) 55%,
-      rgba(1, 8, 17, 0.90) 100%),
-    url('https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/backgrounds/footer-bg.png');
+      rgba(1, 8, 17, 0.90) 100%);
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
 }
 
-body.light-theme .site-footer {
+.site-footer.footer-bg-ready {
   background-image:
     linear-gradient(180deg,
       var(--bg-base) 0%,
       rgba(1, 8, 17, 0.30) 20%,
       rgba(1, 8, 17, 0.55) 55%,
       rgba(1, 8, 17, 0.90) 100%),
-    url('https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/backgrounds/footer-bg.png');
+    url('../images/backgrounds/footer-bg.png');
+}
+
+body.light-theme .site-footer.footer-bg-ready {
+  background-image:
+    linear-gradient(180deg,
+      var(--bg-base) 0%,
+      rgba(1, 8, 17, 0.30) 20%,
+      rgba(1, 8, 17, 0.55) 55%,
+      rgba(1, 8, 17, 0.90) 100%),
+    url('../images/backgrounds/footer-bg.png');
 }
 
 /* Horizon glow line separating footer from the page above */
@@ -500,5 +509,34 @@ body.light-theme .btn-scroll-top {
 @media (max-width: 420px) {
   .footer-nav-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Consistent keyboard focus and comfortable tap targets across every page. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--cyan, #0CF2FF);
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  #mobile-nav {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  [role="dialog"][aria-modal="true"] {
+    padding: 12px;
+  }
+
+  header #theme-toggle-btn,
+  header #menu-toggle-btn,
+  [role="dialog"] button[aria-label*="Close"] {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }

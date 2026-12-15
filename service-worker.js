@@ -27,6 +27,7 @@ const APP_SHELL = [
   'assets/js/pages/certifications.js',
   'assets/js/pages/resume.js',
   'assets/js/pages/contact.js',
+  'assets/js/accessibility.js',
   'assets/js/pwa.js',
   'assets/images/profile/rajesh-home-moon-portrait.png',
   'manifest.webmanifest',

@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resume | Rajesh R</title>
-  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/icons/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#010811">
 
@@ -86,8 +86,8 @@
             title="Toggle theme">
             <i class="fa-solid fa-moon" id="theme-icon"></i>
           </button>
-          <button class="mobile-menu-btn" id="menu-toggle-btn" aria-label="Toggle navigation menu"
-            aria-expanded="false">
+          <button class="mobile-menu-btn" id="menu-toggle-btn" aria-label="Open navigation menu"
+            aria-expanded="false" aria-controls="mobile-nav">
             <i class="fa-solid fa-bars"></i>
           </button>
         </div>
@@ -96,7 +96,7 @@
   </header>
 
   <!-- Mobile Drawer Menu -->
-  <div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
     <a href="../pages/home.html">Home</a>
     <a href="../pages/about.html">About</a>
     <a href="../pages/projects.html">Projects</a>
@@ -213,8 +213,8 @@
             <!-- Profile Sidebar Widget -->
             <article class="profile-card" aria-labelledby="profile-name">
               <div class="profile-avatar-wrap">
-                <img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/profile/Utool-20261019-090227674.png" alt="Rajesh R - AI &amp; Data Science Engineer"
-                  class="profile-avatar" />
+                <img src="../assets/images/profile/Utool-20261019-090227674.png" alt="Rajesh R - AI &amp; Data Science Engineer"
+                  class="profile-avatar" loading="lazy" decoding="async" />
               </div>
 
               <div class="profile-card-content">
@@ -453,16 +453,16 @@
               <div class="certs-preview-grid">
                 <div class="cert-mini-card">
                   <div class="cert-mini-thumb">
-                    <img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/certifications/ai-agents-llm-jclick-solutions.jpg"
-                      alt="AI Agents with Large Language Models (LLMs) Certificate - JClick Solutions" />
+                    <img src="../assets/images/certifications/ai-agents-llm-jclick-solutions.jpg"
+                      alt="AI Agents with Large Language Models (LLMs) Certificate - JClick Solutions" loading="lazy" decoding="async" />
                   </div>
                   <h5 class="cert-mini-title">AI Agents with Large Language Models (LLMs)</h5>
                   <span class="cert-mini-issuer">JClick Solutions</span>
                 </div>
                 <div class="cert-mini-card">
                   <div class="cert-mini-thumb">
-                    <img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/certifications/cyber-security-and-ethical-hacking-certificate.jpg"
-                      alt="Cybersecurity & Ethical Hacking Certificate" />
+                    <img src="../assets/images/certifications/cyber-security-and-ethical-hacking-certificate.jpg"
+                      alt="Cybersecurity & Ethical Hacking Certificate" loading="lazy" decoding="async" />
                   </div>
                   <h5 class="cert-mini-title">Cybersecurity &amp; Ethical Hacking</h5>
                   <span class="cert-mini-issuer">Cappriciosec University</span>
@@ -474,7 +474,7 @@
 
                 <div class="cert-mini-card">
                   <div class="cert-mini-thumb">
-                    <img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/certifications/java-certificate.jpg" alt="Java Fundamentals Certificate" />
+                    <img src="../assets/images/certifications/java-certificate.jpg" alt="Java Fundamentals Certificate" loading="lazy" decoding="async" />
                   </div>
                   <h5 class="cert-mini-title">Java Fundamentals</h5>
                   <span class="cert-mini-issuer">Uniq Technologies</span>
@@ -482,8 +482,8 @@
 
                 <div class="cert-mini-card">
                   <div class="cert-mini-thumb">
-                    <img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/certifications/img-20260808-151740.jpg"
-                      alt="UI &amp; UX Design Internship Certificate - JCS Infotech" />
+                    <img src="../assets/images/certifications/img-20260808-151740.jpg"
+                      alt="UI &amp; UX Design Internship Certificate - JCS Infotech" loading="lazy" decoding="async" />
                   </div>
                   <h5 class="cert-mini-title">UI &amp; UX Design Internship</h5>
                   <span class="cert-mini-issuer">JCS Infotech</span>
@@ -491,8 +491,8 @@
 
                 <div class="cert-mini-card">
                   <div class="cert-mini-thumb">
-                    <img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/certifications/img-20260808-144310.jpg"
-                      alt="AI &amp; ML Internship Certificate - MATT Engineering Solutions" />
+                    <img src="../assets/images/certifications/img-20260808-144310.jpg"
+                      alt="AI &amp; ML Internship Certificate - MATT Engineering Solutions" loading="lazy" decoding="async" />
                   </div>
                   <h5 class="cert-mini-title">AI &amp; ML Internship</h5>
                   <span class="cert-mini-issuer">MATT Engineering</span>
@@ -500,8 +500,8 @@
 
                 <div class="cert-mini-card">
                   <div class="cert-mini-thumb">
-                    <img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/certifications/img-20260808-144839.jpg"
-                      alt="Diploma in Computer Application Certificate" />
+                    <img src="../assets/images/certifications/img-20260808-144839.jpg"
+                      alt="Diploma in Computer Application Certificate" loading="lazy" decoding="async" />
                   </div>
                   <h5 class="cert-mini-title">Diploma in Computer Application</h5>
                   <span class="cert-mini-issuer">Metro Soft Computers</span>
@@ -532,7 +532,7 @@
                     <span class="paper-contact-item"><i class="fa-brands fa-github"></i> github.com/rajeshrt-r</span>
                   </div>
                 </div>
-                <img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/profile/Utool-20261019-090227674.png" alt="Rajesh R" class="paper-photo" />
+                <img src="../assets/images/profile/Utool-20261019-090227674.png" alt="Rajesh R" class="paper-photo" loading="lazy" decoding="async" />
               </div>
 
               <!-- Paper Education Section -->
@@ -850,6 +850,7 @@
   <button class="btn-scroll-top" id="scroll-top-btn" aria-label="Scroll back to top" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
   <script src="../assets/js/scroll-top.js" defer></script>
   <script src="../assets/js/pwa.js" defer></script>
+  <script src="../assets/js/accessibility.js" defer></script>
 </body>
 
 </html>

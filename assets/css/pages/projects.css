@@ -824,6 +824,47 @@
       flex: 1;
     }
 
+    .project-progress {
+      display: grid;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .project-progress-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .project-progress-labels span:last-child {
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+
+    .project-progress-track {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .project-progress-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan-glow);
+      transition: width 0.3s ease;
+    }
+
+    .modal-project-progress {
+      margin: 0 28px;
+    }
+
     /* Tech Tags */
     .card-tech-tags {
       display: flex;
@@ -868,6 +909,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font: inherit;
       color: var(--text-secondary);
       font-weight: 600;
       transition: var(--transition);
@@ -1173,7 +1218,9 @@
       width: 100%;
       max-width: 760px;
       max-height: 90vh;
+      max-height: 90dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(12, 242, 255, 0.12);
       transform: scale(0.94) translateY(20px);
       transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);

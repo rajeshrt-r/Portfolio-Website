@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact | Rajesh R</title>
-  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/icons/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#010811">
 
@@ -81,7 +81,7 @@
         </div>
 
         <!-- Mobile Drawer -->
-        <div class="mobile-nav-panel" id="mobile-nav">
+        <div class="mobile-nav-panel" id="mobile-nav" aria-hidden="true">
             <a href="../pages/home.html">Home <i class="fa-solid fa-chevron-right"></i></a>
             <a href="../pages/about.html">About <i class="fa-solid fa-chevron-right"></i></a>
             <a href="../pages/projects.html">Projects <i class="fa-solid fa-chevron-right"></i></a>
@@ -292,12 +292,13 @@
                                     <div class="input-wrapper">
                                         <i class="fa-regular fa-user input-icon"></i>
                                         <input type="text" id="user_name" name="name" class="input-control"
+                                            aria-describedby="name-error" aria-invalid="false" minlength="2"
                                             placeholder="Arun Kumar" required aria-required="true"
                                             autocomplete="name" />
                                     </div>
                                     <div class="field-footer">
-                                        <span class="error-msg" id="name-error">
-                                            <i class="fa-solid fa-circle-exclamation"></i> Please enter your name.
+                                        <span class="error-msg" id="name-error" aria-live="polite">
+                                            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Enter at least 2 characters for your name.
                                         </span>
                                     </div>
                                 </div>
@@ -309,12 +310,13 @@
                                     <div class="input-wrapper">
                                         <i class="fa-regular fa-envelope input-icon"></i>
                                         <input type="email" id="user_email" name="email" class="input-control"
+                                            aria-describedby="email-error" aria-invalid="false"
                                             placeholder="name@example.com" required aria-required="true"
                                             autocomplete="email" />
                                     </div>
                                     <div class="field-footer">
-                                        <span class="error-msg" id="email-error">
-                                            <i class="fa-solid fa-circle-exclamation"></i> Please enter a valid email.
+                                        <span class="error-msg" id="email-error" aria-live="polite">
+                                            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Enter a valid email address, such as name@example.com.
                                         </span>
                                     </div>
                                 </div>
@@ -328,12 +330,13 @@
                                 <div class="input-wrapper">
                                     <i class="fa-regular fa-folder-open input-icon"></i>
                                     <input type="text" id="user_subject" name="subject" class="input-control"
+                                        aria-describedby="subject-error" aria-invalid="false" minlength="2"
                                         placeholder="e.g. Internship Opportunity / Technical Collaboration" required
                                         aria-required="true" />
                                 </div>
                                 <div class="field-footer">
-                                    <span class="error-msg" id="subject-error">
-                                        <i class="fa-solid fa-circle-exclamation"></i> Please enter a subject.
+                                    <span class="error-msg" id="subject-error" aria-live="polite">
+                                        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Enter a subject with at least 2 characters.
                                     </span>
                                 </div>
                             </div>
@@ -346,12 +349,13 @@
                                 <div class="input-wrapper">
                                     <i class="fa-regular fa-comment-dots input-icon textarea-icon"></i>
                                     <textarea id="user_message" name="message" class="input-control"
+                                        aria-describedby="message-error char-counter" aria-invalid="false" minlength="10"
                                         placeholder="Tell me about your project, opportunity or just say hi..." rows="5"
                                         required aria-required="true" maxlength="1500"></textarea>
                                 </div>
                                 <div class="field-footer">
-                                    <span class="error-msg" id="message-error">
-                                        <i class="fa-solid fa-circle-exclamation"></i> Message should be at least 10
+                                    <span class="error-msg" id="message-error" aria-live="polite">
+                                        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Message should be at least 10
                                         characters.
                                     </span>
                                     <span class="char-counter" id="char-counter">0 / 1500</span>
@@ -399,9 +403,9 @@
 
                     <!-- PANEL 3: VISUAL SHOWCASE CARD -->
                     <aside class="showcase-panel" aria-label="Portfolio Inspiration Visual">
-                        <img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/backgrounds/contact_showcase.png"
+                        <img src="../assets/images/backgrounds/contact_showcase.png"
                             alt="Rajesh R coding with laptop under the mountain night sky" class="showcase-bg-img"
-                            loading="lazy" />
+                            loading="lazy" decoding="async" />
                         <div class="showcase-overlay"></div>
 
                         <div class="showcase-top">
@@ -626,6 +630,7 @@
   <button class="btn-scroll-top" id="scroll-top-btn" aria-label="Scroll back to top" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
   <script src="../assets/js/scroll-top.js" defer></script>
   <script src="../assets/js/pwa.js" defer></script>
+  <script src="../assets/js/accessibility.js" defer></script>
 </body>
 
 </html>

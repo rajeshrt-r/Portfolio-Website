@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About | Rajesh R</title>
-  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/icons/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#010811">
 
@@ -91,7 +91,7 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav-panel" id="mobile-nav">
+    <div class="mobile-nav-panel" id="mobile-nav" aria-hidden="true">
       <a href="../pages/home.html">Home <i class="fa-solid fa-chevron-right"></i></a>
       <a href="../pages/about.html" class="active" aria-current="page">About <i class="fa-solid fa-chevron-right"></i></a>
       <a href="../pages/projects.html">Projects <i class="fa-solid fa-chevron-right"></i></a>
@@ -172,8 +172,8 @@
               <div class="bracket-corner-br" aria-hidden="true"></div>
 
               <div class="portrait-image-container">
-                <img src="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/profile/rajesh-image.png" alt="Rajesh R — AI &amp; Data Science Engineer"
-                  class="portrait-img" loading="eager" />
+                <img src="../assets/images/profile/rajesh-image.png" alt="Rajesh R — AI &amp; Data Science Engineer"
+                  class="portrait-img" loading="eager" fetchpriority="high" decoding="async" />
                 <div class="portrait-glow" aria-hidden="true"></div>
               </div>
 
@@ -671,6 +671,7 @@
   <button class="btn-scroll-top" id="scroll-top-btn" aria-label="Scroll back to top" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
   <script src="../assets/js/scroll-top.js" defer></script>
   <script src="../assets/js/pwa.js" defer></script>
+  <script src="../assets/js/accessibility.js" defer></script>
 </body>
 
 </html>

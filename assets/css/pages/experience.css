@@ -271,7 +271,7 @@
         /* Left-to-right & vertical dark overlays preserve text contrast over bright path highlights */
         linear-gradient(90deg, rgba(1, 8, 17, 0.85) 0%, rgba(1, 8, 17, 0.56) 48%, rgba(1, 8, 17, 0.22) 82%, rgba(1, 8, 17, 0.4) 100%),
         linear-gradient(180deg, rgba(1, 8, 17, 0.48) 0%, transparent 25%, transparent 72%, var(--bg-base) 100%),
-        url('../../images/backgrounds/experience-header-bg.jpg'); /* Path relative to assets/css/pages/experience.css */
+        url('https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/backgrounds/experience-header-bg.jpg');
       background-size: cover; /* Fills the entire header without distortion */
       background-position: center; /* Keeps the focal point centered */
       background-repeat: no-repeat; /* Prevents image tiling */
@@ -283,7 +283,7 @@
       background-image:
         linear-gradient(90deg, rgba(1, 8, 17, 0.85) 0%, rgba(1, 8, 17, 0.56) 48%, rgba(1, 8, 17, 0.22) 82%, rgba(1, 8, 17, 0.4) 100%),
         linear-gradient(180deg, rgba(1, 8, 17, 0.48) 0%, transparent 25%, transparent 72%, var(--bg-base) 100%),
-        url('../../images/backgrounds/experience-header-bg.jpg');
+        url('https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/backgrounds/experience-header-bg.jpg');
     }
 
     body.light-theme .experience-hero .eyebrow {
@@ -1113,7 +1113,9 @@
       width: 100%;
       max-width: 650px;
       max-height: 90vh;
+      max-height: 90dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(12, 242, 255, 0.15);
       transform: scale(0.94) translateY(20px);
       transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);

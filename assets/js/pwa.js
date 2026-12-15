@@ -30,6 +30,21 @@ document.addEventListener('dragstart', (event) => {
 document.addEventListener('DOMContentLoaded', () => {
   protectImages();
 
+  const footer = document.querySelector('.site-footer');
+  if (footer) {
+    if ('IntersectionObserver' in window) {
+      const footerBackgroundObserver = new IntersectionObserver(([entry], observer) => {
+        if (entry.isIntersecting) {
+          footer.classList.add('footer-bg-ready');
+          observer.disconnect();
+        }
+      }, { rootMargin: '600px 0px' });
+      footerBackgroundObserver.observe(footer);
+    } else {
+      footer.classList.add('footer-bg-ready');
+    }
+  }
+
   const imageObserver = new MutationObserver((mutations) => {
     if (mutations.some((mutation) => mutation.addedNodes.length > 0)) {
       protectImages();

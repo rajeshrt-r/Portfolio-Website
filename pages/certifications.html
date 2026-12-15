@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Certifications &amp; Credentials | Rajesh R</title>
-  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/icons/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#010811">
 
@@ -74,7 +74,7 @@
           <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle dark and light theme" title="Toggle theme">
             <i class="fa-solid fa-moon" id="theme-icon"></i>
           </button>
-          <button class="mobile-menu-btn" id="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <button class="mobile-menu-btn" id="menu-toggle-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
             <i class="fa-solid fa-bars"></i>
           </button>
         </div>
@@ -83,7 +83,7 @@
   </header>
 
   <!-- Mobile Drawer Menu -->
-  <div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
     <a href="../pages/home.html">Home</a>
     <a href="../pages/about.html">About</a>
     <a href="../pages/projects.html">Projects</a>
@@ -645,6 +645,7 @@
   <button class="btn-scroll-top" id="scroll-top-btn" aria-label="Scroll back to top" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
   <script src="../assets/js/scroll-top.js" defer></script>
   <script src="../assets/js/pwa.js" defer></script>
+  <script src="../assets/js/accessibility.js" defer></script>
 </body>
 
 </html>

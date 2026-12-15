@@ -1200,6 +1200,7 @@
       left: 0;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       background: rgba(1, 8, 17, 0.9);
       backdrop-filter: blur(16px);
       z-index: 1000;
@@ -1223,7 +1224,9 @@
       max-width: 900px;
       width: 100%;
       max-height: 90vh;
+      max-height: 90dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(12, 242, 255, 0.18);
       position: relative;
       display: flex;

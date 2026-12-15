@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Rajesh R</title>
-  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/rajeshrt-r/Portfolio-Website/main/assets/images/icons/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#010811">
 
@@ -81,7 +81,7 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav-panel" id="mobile-nav">
+    <div class="mobile-nav-panel" id="mobile-nav" aria-hidden="true">
       <a href="../pages/home.html">Home <i class="fa-solid fa-chevron-right"></i></a>
       <a href="../pages/about.html">About <i class="fa-solid fa-chevron-right"></i></a>
       <a href="../pages/projects.html" class="active" aria-current="page">Projects <i class="fa-solid fa-chevron-right"></i></a>
@@ -343,7 +343,7 @@
   <!-- ==========================================================================
        SECTION 5: PROJECT DETAIL MODAL (Sections 11 & 12 of Master Prompt)
        ========================================================================== -->
-  <div class="modal-backdrop" id="project-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-backdrop" id="project-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
     <div class="modal-container" id="project-modal-container">
       <div class="modal-header">
         <div class="modal-header-info">
@@ -364,6 +364,13 @@
         <div>
           <h3 class="modal-section-title"><i class="fa-solid fa-circle-info"></i> Project Overview</h3>
           <p class="modal-desc-text" id="modal-overview">Overview text goes here...</p>
+        </div>
+
+        <div class="project-progress modal-project-progress">
+          <div class="project-progress-labels"><span>Current progress</span><span id="modal-progress-label">25% complete</span></div>
+          <div class="project-progress-track" id="modal-progress" role="progressbar" aria-label="Project completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
+            <span class="project-progress-fill"></span>
+          </div>
         </div>
 
         <!-- Problem & Solution 2-Col -->
@@ -487,6 +494,7 @@
   <button class="btn-scroll-top" id="scroll-top-btn" aria-label="Scroll back to top" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
   <script src="../assets/js/scroll-top.js" defer></script>
   <script src="../assets/js/pwa.js" defer></script>
+  <script src="../assets/js/accessibility.js" defer></script>
 </body>
 
 </html>
