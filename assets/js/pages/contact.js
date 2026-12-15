@@ -266,6 +266,7 @@
             formData.append('_subject', `Portfolio Contact: ${subject}`);
             formData.append('_template', 'table');
 
+            let shouldOpenMailtoFallback = false;
             try {
                 const response = await fetch(contactForm.action, {
                     method: 'POST',
@@ -288,6 +289,7 @@
             } catch (err) {
                 console.warn('Formspree submission failed, falling back to mailto:', err);
                 showToast("Opening your email client as fallback...");
+                shouldOpenMailtoFallback = true;
             }
 
             // Reveal feedback card
@@ -298,11 +300,9 @@
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Send Message</span> <i class="fa-solid fa-arrow-right"></i>';
 
-                // Trigger mailto as fallback/backup
-                try {
+                // Open the email client only when the form service failed.
+                if (shouldOpenMailtoFallback) {
                     window.location.href = mailtoUrl;
-                } catch (err) {
-                    console.log("Mailto triggered", err);
                 }
             }, 600);
         });

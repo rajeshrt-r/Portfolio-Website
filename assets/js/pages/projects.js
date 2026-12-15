@@ -210,12 +210,14 @@
           <div class="empty-state-card">
             <i class="fa-solid fa-folder-open empty-icon"></i>
             <h3 class="empty-title">No projects found</h3>
-            <p class="empty-desc">No project matches your search "${currentSearchTerm}" under the current category. Try resetting your search or picking another filter.</p>
+            <p class="empty-desc">No project matches your search <span id="empty-search-term"></span> under the current category. Try resetting your search or picking another filter.</p>
             <button class="btn-clear-filters" id="btn-reset-filters">
               <i class="fa-solid fa-rotate-left"></i> Clear Filters
             </button>
           </div>
         `;
+
+        document.getElementById('empty-search-term').textContent = `"${currentSearchTerm}"`;
 
         document.getElementById('btn-reset-filters').addEventListener('click', () => {
           currentFilter = 'all';
